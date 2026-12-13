@@ -36,7 +36,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 
 .wrap {
   width: min(var(--max), calc(100% - 40px));
@@ -239,7 +239,9 @@ h1 .grad {
 /* App window */
 .shot-frame {
   position: relative;
-  padding: 12px;
+  width: min(100%, 360px);
+  justify-self: end;
+  padding: 10px;
   border: 1px solid var(--border);
   border-radius: 22px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015));
@@ -552,7 +554,7 @@ h2 {
 @media (max-width: 960px) {
   .hero { padding-top: 54px; }
   .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-  .hero-grid .shot-frame { order: 2; }
+  .hero-grid .shot-frame { order: 2; justify-self: center; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .download-panel { grid-template-columns: 1fr; }
   .dl-action { min-width: 0; }
