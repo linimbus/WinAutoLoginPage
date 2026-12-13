@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoUnlock — Windows 锁屏自动登录工具</title>
+  <meta name="description" content="AutoUnlock 通过原生凭据提供程序在 Windows 10/11 锁屏后自动登录，也可阻止空闲锁屏、息屏与睡眠。支持登录延迟、远程桌面跳过与加密凭据存储。">
+  <meta name="theme-color" content="#080d1a">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:title" content="AutoUnlock — Windows 锁屏自动登录工具">
+  <meta property="og:description" content="原生 Windows 凭据提供程序按设定的延迟提交本地账户密码；托盘程序可阻止锁屏并保持会话可用。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://linimbus.github.io/WinAutoLoginPage/assets/settings-zh.png">
+  <link rel="alternate" hreflang="en" href="https://linimbus.github.io/WinAutoLoginPage/">
+  <link rel="alternate" hreflang="zh-CN" href="https://linimbus.github.io/WinAutoLoginPage/zh-CN.html">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="zh-CN.html" aria-label="AutoUnlock 首页">
+        <img src="assets/favicon.ico" alt="">
+        <span>AutoUnlock</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <div class="nav-links">
+          <a href="#features">功能特点</a>
+          <a href="#how">工作方式</a>
+          <a href="#requirements">支持范围</a>
+          <a href="#download">下载</a>
+        </div>
+        <div class="lang-switch" aria-label="语言">
+          <a href="index.html" lang="en">EN</a>
+          <a href="zh-CN.html" class="active" lang="zh-CN" aria-current="page">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Windows 10 / 11 · x64 · v1.3.14</span>
+          <h1>锁屏自动登录，<br><span class="grad">回来直接继续。</span></h1>
+          <p class="lead">
+            AutoUnlock 解决反复输入密码的打断：原生凭据提供程序会在安全桌面上，
+            按你设定的延迟提交已保存的本地账户密码；托盘程序也可以阻止空闲锁屏、
+            息屏与睡眠，并可选拦截 Win+L。两种能力独立开关，也可组合使用。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              下载最新版本
+            </a>
+            <a class="btn btn-ghost" href="#how">
+              了解工作方式
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="meta-row">
+            <span><span class="check">✓</span> 原生安全桌面登录</span>
+            <span><span class="check">✓</span> 仅本地账户密码</span>
+            <span><span class="check">✓</span> 7 种界面语言</span>
+          </div>
+        </div>
+
+        <figure class="shot-frame" style="margin:0">
+          <img src="assets/settings-zh.png" width="922" height="938" alt="AutoUnlock 中文设置界面，包含账户凭据、锁屏与自动化选项、登录延迟、启动与诊断">
+          <figcaption class="shot-cap">
+            <span><strong>设置界面一览</strong> —— 凭据、防锁屏与登录延迟集中在一个窗口</span>
+            <span>简中</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">功能特点</div>
+          <h2>围绕 Windows 真实的锁屏机制设计</h2>
+          <p>
+            锁屏界面运行在安全桌面上，普通进程无法向其中输入内容。因此 AutoUnlock
+            使用微软支持的正规途径——原生凭据提供程序；其余功能则尽量保持可预期、安静、可逆。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <h3>锁屏后自动登录</h3>
+            <p>C++ 凭据提供程序在安全桌面上提交已保存的凭据，无需再次输入密码即可回到桌面。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+            </div>
+            <h3>阻止系统锁屏</h3>
+            <p>保持会话活跃，阻止空闲锁屏、显示器超时与睡眠；也可按需拦截手动 Win+L。全部是运行时开关，不修改注册表策略。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+            <h3>登录延迟可调</h3>
+            <p>可设置 1–3600 秒的自动登录延迟，默认 5 秒，仍能看见锁屏出现；延迟期间也可手动点击登录立即进入。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9h3M8 13h6"/></svg>
+            </div>
+            <h3>远程桌面感知</h3>
+            <p>同一用户的远程桌面会话仍在连接时，暂停自动登录，避免把远程办公会话抢回本地；断开后每 5 秒复查一次，随即恢复。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg>
+            </div>
+            <h3>失败即停，不反复重试</h3>
+            <p>密码错误、账户锁定或系统仅允许 Windows Hello 时，本次锁屏不再自动提交，退回系统密码框并记录原因，避免反复失败累加错误密码计数。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+            </div>
+            <h3>凭据安全存储</h3>
+            <p>密码使用 AES-256-GCM 加密，密钥再由 DPAPI（LocalMachine）包裹。文件复制到其他机器无法解密，日志也从不记录密码。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></svg>
+            </div>
+            <h3>7 种界面语言</h3>
+            <p>应用与安装程序默认跟随系统语言，也可手动指定：简体中文、繁體中文、English、Français、日本語、Deutsch、한국어。不支持的系统回退英文。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><circle cx="7" cy="7" r=".6" fill="currentColor"/><circle cx="9.5" cy="7" r=".6" fill="currentColor"/></svg>
+            </div>
+            <h3>托盘常驻，轻量易用</h3>
+            <p>驻留通知区域，一个设置窗口完成配置；支持开机自启动、单实例运行，并提供「打开日志」入口。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M5 7h14v14H5z"/><path d="M8 11h8M8 15h8M8 18h5"/></svg>
+            </div>
+            <h3>日志与一键诊断</h3>
+            <p>日志带构建标识，可确认登录界面实际加载的是哪个 DLL；一键诊断会收集注册表状态、哈希、日志与最近登录事件。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">两种独立模式</div>
+          <h2>单独使用，或组合使用</h2>
+          <p>锁屏后自动登录，或者从一开始就不让系统锁屏。两种模式各有开关，可同时启用。</p>
+        </div>
+
+        <div class="scenario-grid">
+          <article class="scenario">
+            <span class="tag tag-a">A · 自动登录</span>
+            <h3>锁屏 → 回到桌面</h3>
+            <p>凭据提供程序等待设定的延迟，然后在安全桌面上提交已保存的本地账户凭据。</p>
+            <ul>
+              <li>适用于锁屏后的解锁场景</li>
+              <li>注销或重启后的登录界面同样生效</li>
+              <li>凭据通过 DPAPI 保护的文件共享，仅 SYSTEM 可读</li>
+            </ul>
+          </article>
+
+          <article class="scenario">
+            <span class="tag tag-b">B · 阻止锁屏</span>
+            <h3>让会话持续可用</h3>
+            <p>托盘程序告知 Windows 会话正在使用，因此空闲锁屏、显示器超时与睡眠都不会打断工作。</p>
+            <ul>
+              <li>运行时开关，不修改注册表策略</li>
+              <li>可选拦截手动 Win+L</li>
+              <li>适合仅允许 Windows Hello 登录、无法重放密码的设备</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">环境与支持范围</div>
+          <h2>先了解边界，再决定是否使用</h2>
+          <p>AutoUnlock 的支持范围刻意保持克制：只覆盖 Windows 允许凭据提供程序重放的登录方式。</p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom:16px">
+          <article class="card">
+            <h3>操作系统</h3>
+            <p>Windows 10 或 Windows 11，x64。登录界面是 64 位进程，32 位版本无法加载。</p>
+          </article>
+          <article class="card">
+            <h3>运行时</h3>
+            <p>.NET 8 桌面运行时。如目标机不便安装运行时，也可使用自带运行时的自包含构建。</p>
+          </article>
+          <article class="card">
+            <h3>安装权限</h3>
+            <p>首次注册凭据提供程序需要管理员权限；MSI / Setup.exe 会自动完成注册。</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <div class="notice-icon">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </div>
+          <div>
+            <h3>支持范围：仅本地账户密码</h3>
+            <p>域账户（Kerberos）、微软账户（CloudAP）、Windows Hello / PIN、智能卡、FIDO 与生物识别均不支持——这些凭据无法由密码提供程序重放。若设备强制仅允许 Windows Hello 登录，建议改用「阻止系统锁屏」。</p>
+            <ul>
+              <li>自 v1.3.14 起，升级或回退必须先卸载 → 重启 → 再安装另一个版本。</li>
+              <li>Ctrl+Alt+Del 无法被用户态拦截；同一用户的远程桌面会话仍连接时会独占控制台。</li>
+              <li>凭据提供程序 DLL 未做代码签名，WDAC / AppLocker 环境可能拒绝加载。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download-panel">
+          <div>
+            <div class="kicker">下载</div>
+            <h2>获取 AutoUnlock 1.3.14</h2>
+            <p>
+              从 GitHub 获取当前版本。安装包内含多语言
+              <strong>AutoUnlock-Setup.exe</strong>，以及 zh-CN、zh-TW、en-US、fr-FR、
+              ja-JP、de-DE、ko-KR 七个独立 MSI。
+            </p>
+            <div class="version-line">
+              <span class="pill ok">最新版本</span>
+              <span class="pill">v1.3.14</span>
+              <span class="pill">Windows 10/11 x64</span>
+              <span class="pill">Setup.exe + 7 个 MSI</span>
+            </div>
+          </div>
+          <div class="dl-action">
+            <a class="btn btn-primary" href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              前往 GitHub 下载
+            </a>
+            <div class="dl-note">
+              将打开最新 Release 页面，发布说明与文件均在该页面。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 AutoUnlock. 保留所有权利。</div>
+      <div class="footer-links">
+        <a href="#features">功能特点</a>
+        <a href="#requirements">支持范围</a>
+        <a href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">最新版本</a>
+        <a href="index.html" lang="en">English</a>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:14px;color:#64718a;font-size:12px">
+      Windows 是 Microsoft Corporation 的商标。AutoUnlock 与 Microsoft 无隶属关系。
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 8);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

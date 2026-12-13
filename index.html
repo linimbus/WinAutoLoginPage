@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoUnlock — Automatic sign-in at the Windows lock screen</title>
+  <meta name="description" content="AutoUnlock automatically signs in at the Windows 10/11 lock screen with a native credential provider, and can prevent idle lock, screen-off and sleep. Configurable delay, RDP awareness and encrypted local credential storage.">
+  <meta name="theme-color" content="#080d1a">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:title" content="AutoUnlock — Automatic sign-in at the Windows lock screen">
+  <meta property="og:description" content="A native Windows credential provider that submits your saved local-account password after a configurable delay, plus a tray app that can keep the machine awake.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://linimbus.github.io/WinAutoLoginPage/assets/settings-en.png">
+  <link rel="alternate" hreflang="en" href="https://linimbus.github.io/WinAutoLoginPage/">
+  <link rel="alternate" hreflang="zh-CN" href="https://linimbus.github.io/WinAutoLoginPage/zh-CN.html">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AutoUnlock home">
+        <img src="assets/favicon.ico" alt="">
+        <span>AutoUnlock</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#requirements">Requirements</a>
+          <a href="#download">Download</a>
+        </div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="index.html" class="active" lang="en" aria-current="page">EN</a>
+          <a href="zh-CN.html" lang="zh-CN">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Windows 10 / 11 · x64 · v1.3.14</span>
+          <h1>Unlock Windows automatically.<br><span class="grad">Stay in your flow.</span></h1>
+          <p class="lead">
+            AutoUnlock removes the repeated password stop at the Windows lock screen.
+            A native credential provider submits your saved local-account password on the
+            secure desktop after a delay you choose. Prefer never to lock at all? The tray
+            app can block idle lock, screen-off and sleep — and, optionally, Win+L.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download latest release
+            </a>
+            <a class="btn btn-ghost" href="#how">
+              See how it works
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="meta-row">
+            <span><span class="check">✓</span> Native secure-desktop sign-in</span>
+            <span><span class="check">✓</span> Local-account passwords</span>
+            <span><span class="check">✓</span> 7 UI languages</span>
+          </div>
+        </div>
+
+        <figure class="shot-frame" style="margin:0">
+          <img src="assets/settings-en.png" width="922" height="938" alt="AutoUnlock Settings window in English, with credential fields, lock and automation options, sign-in delay, startup and diagnostics">
+          <figcaption class="shot-cap">
+            <span><strong>Settings at a glance</strong> — credentials, lock prevention and delay in one window</span>
+            <span>EN</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What it does</div>
+          <h2>Built around the way Windows really locks</h2>
+          <p>
+            The lock screen runs on the secure desktop. Ordinary processes cannot type into it,
+            so AutoUnlock uses the mechanism Microsoft supports: a native credential provider.
+            Everything else is designed to stay predictable, quiet and reversible.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <h3>Automatic sign-in after lock</h3>
+            <p>A C++ credential provider submits the saved credential on the secure desktop, so the desktop comes back without typing the password again.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+            </div>
+            <h3>Lock prevention, when you prefer it</h3>
+            <p>Keep the session awake and block idle lock, display timeout and sleep. Manual Win+L can be intercepted too — each as a runtime switch.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+            <h3>Delay you control</h3>
+            <p>Choose 1–3600 seconds before the credential is submitted. The default 5 seconds still lets you see the lock screen arrive.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9h3M8 13h6"/></svg>
+            </div>
+            <h3>RDP-aware</h3>
+            <p>If the same user is connected over Remote Desktop, auto sign-in waits instead of pulling the session back to the physical console. It re-checks every 5 seconds.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg>
+            </div>
+            <h3>Stops after the first failure</h3>
+            <p>A wrong password, locked account or Hello-only policy ends automatic submission for that lock. The system password box takes over and the reason is logged — no retry loop that racks up bad-password counters.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+            </div>
+            <h3>Protected local storage</h3>
+            <p>Passwords are encrypted with AES-256-GCM; the key is wrapped with DPAPI (LocalMachine). Copying the files to another machine decrypts nothing, and passwords never reach the logs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></svg>
+            </div>
+            <h3>Seven UI languages</h3>
+            <p>The app and the installer follow the system language, with a manual override: 简体中文, 繁體中文, English, Français, 日本語, Deutsch and 한국어. Unsupported systems fall back to English.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><circle cx="7" cy="7" r=".6" fill="currentColor"/><circle cx="9.5" cy="7" r=".6" fill="currentColor"/></svg>
+            </div>
+            <h3>Tray-first, low friction</h3>
+            <p>Lives in the notification area with one settings window, optional run-at-logon, single-instance behaviour and a direct “open logs” button.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M5 7h14v14H5z"/><path d="M8 11h8M8 15h8M8 18h5"/></svg>
+            </div>
+            <h3>Diagnostics that explain themselves</h3>
+            <p>Build-stamped logs show exactly which DLL the logon UI loaded. A one-click report collects registry state, hashes, logs and recent sign-in events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Two independent modes</div>
+          <h2>Use one, or use both</h2>
+          <p>Sign in after the screen locks, or stop it from locking in the first place. The two modes have separate switches and can run together.</p>
+        </div>
+
+        <div class="scenario-grid">
+          <article class="scenario">
+            <span class="tag tag-a">A · AUTO SIGN-IN</span>
+            <h3>Lock screen → desktop</h3>
+            <p>The credential provider waits for your configured delay, then submits the saved local-account credential on the secure desktop.</p>
+            <ul>
+              <li>Works for unlocking a locked session</li>
+              <li>Also covers the logon screen after sign-out or reboot</li>
+              <li>Credentials shared through a DPAPI-protected file that only SYSTEM can read</li>
+            </ul>
+          </article>
+
+          <article class="scenario">
+            <span class="tag tag-b">B · LOCK PREVENTION</span>
+            <h3>Keep the session available</h3>
+            <p>The tray app tells Windows the session is in use, so idle lock, display timeout and sleep do not interrupt your work.</p>
+            <ul>
+              <li>Runtime switches, not registry hacks</li>
+              <li>Optional interception of manual Win+L</li>
+              <li>Useful where Windows Hello-only policy rules out password replay</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Requirements &amp; scope</div>
+          <h2>Know the boundaries up front</h2>
+          <p>AutoUnlock is deliberately narrow. It supports the one sign-in method Windows allows a credential provider to replay.</p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom:16px">
+          <article class="card">
+            <h3>Operating system</h3>
+            <p>Windows 10 or Windows 11, x64. The logon UI is 64-bit, so a 32-bit build cannot be loaded.</p>
+          </article>
+          <article class="card">
+            <h3>Runtime</h3>
+            <p>.NET 8 Desktop Runtime. A self-contained build is available for machines where installing the runtime is not desirable.</p>
+          </article>
+          <article class="card">
+            <h3>Installation</h3>
+            <p>Administrator rights are needed once to register the credential provider. The MSI/Setup.exe handles registration for you.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <div class="notice-icon">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </div>
+          <div>
+            <h3>Supported sign-in method: local-account password only</h3>
+            <p>Domain accounts (Kerberos), Microsoft accounts (CloudAP), Windows Hello / PIN, smart cards, FIDO keys and biometrics are not supported — those credentials cannot be replayed by a password provider. Use lock prevention instead if your machine enforces Windows Hello only.</p>
+            <ul>
+              <li>Since v1.3.14, upgrading or rolling back requires uninstall → reboot → install the other version.</li>
+              <li>Ctrl+Alt+Del cannot be intercepted from user mode, and an active RDP session of the same user holds the console.</li>
+              <li>The credential provider DLL is not code-signed; WDAC/AppLocker environments may refuse to load it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download-panel">
+          <div>
+            <div class="kicker">Download</div>
+            <h2>Get AutoUnlock 1.3.14</h2>
+            <p>
+              Download the current release from GitHub. The package contains the multilingual
+              <strong>AutoUnlock-Setup.exe</strong> and seven localized MSI packages for
+              zh-CN, zh-TW, en-US, fr-FR, ja-JP, de-DE and ko-KR.
+            </p>
+            <div class="version-line">
+              <span class="pill ok">Latest release</span>
+              <span class="pill">v1.3.14</span>
+              <span class="pill">Windows 10/11 x64</span>
+              <span class="pill">Setup.exe + 7 MSIs</span>
+            </div>
+          </div>
+          <div class="dl-action">
+            <a class="btn btn-primary" href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download from GitHub
+            </a>
+            <div class="dl-note">
+              Opens the latest release page, where release notes and files are published.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 AutoUnlock. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#requirements">Requirements</a>
+        <a href="https://github.com/linimbus/WinAutoLoginPage/releases/latest" target="_blank" rel="noopener">Latest release</a>
+        <a href="zh-CN.html" lang="zh-CN">简体中文</a>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:14px;color:#64718a;font-size:12px">
+      Windows is a trademark of Microsoft Corporation. AutoUnlock is not affiliated with Microsoft.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 8);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
